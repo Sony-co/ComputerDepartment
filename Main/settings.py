@@ -22,6 +22,7 @@ ALLOWED_HOSTS = [
     'computerdepartment-g493.onrender.com',
     'localhost',
     '127.0.0.1',
+    'sboa-it.onrender.com',
 ]
 
 # --------------------------------------------------
