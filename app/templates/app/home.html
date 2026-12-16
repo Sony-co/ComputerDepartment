@@ -1,52 +1,778 @@
 
 {% extends "app/base.html" %}
+{% load static %}
+
+{% block title %}Computer Science Department | The Five Human Senses{% endblock %}
 
 {% block content %}
 
-<div class="w">
+<style>
+/* =========================================
+   HOMEPAGE DESIGN
+========================================= */
 
-    <!-- HERO -->
-    <div class="hero">
-        <span class="badge">SCHOOL COMPUTER FAIR • 2026</span>
+.home-page {
+    overflow: hidden;
+}
 
-        <h1>Computer Science Department</h1>
+.home-page section {
+    margin: 75px 0;
+}
 
-        <p>
-            Explore five student-built projects inspired by the
-            five human senses. Discover how technology, sensors
-            and programming allow machines to interact with
-            the world around us.
+.home-page .section-heading {
+    margin-bottom: 12px;
+}
+
+.home-page .section-description {
+    max-width: 700px;
+    line-height: 1.8;
+    color: var(--tx);
+    margin-bottom: 25px;
+}
+
+/* HERO */
+
+.home-hero {
+    position: relative;
+    min-height: 470px;
+    padding: 75px 35px 45px;
+    border-radius: 26px;
+    overflow: hidden;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg,
+            rgba(5,12,27,.96) 0%,
+            rgba(5,12,27,.82) 55%,
+            rgba(5,12,27,.25) 100%),
+        url("https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    border: 1px solid var(--line);
+}
+
+.hero-content {
+    max-width: 690px;
+    position: relative;
+    z-index: 2;
+}
+
+.home-hero h1 {
+    font: 700 clamp(2.5rem, 6vw, 4.6rem) var(--hd);
+    line-height: 1.08;
+    margin: 12px 0 20px;
+    color: #fff;
+}
+
+.home-hero h1 span {
+    background: linear-gradient(90deg,#22d3ee,#a78bfa);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.home-hero p {
+    max-width: 590px;
+    color: #d2dbea;
+    line-height: 1.85;
+    font-size: 1.02rem;
+    margin: 0 0 25px;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #67e8f9;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* HERO STATS */
+
+.home-hero .st {
+    max-width: 620px;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+    margin-top: 38px;
+}
+
+.home-hero .st div {
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(8px);
+    border-color: rgba(255,255,255,.12);
+}
+
+.home-hero .st b {
+    font-size: 1.5rem;
+}
+
+/* ACCESSIBILITY SECTION */
+
+.accessibility-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.accessibility-image {
+    position: relative;
+    min-height: 380px;
+    border-radius: 23px;
+    overflow: hidden;
+}
+
+.accessibility-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+    object-fit: cover;
+    display: block;
+}
+
+.accessibility-content h2 {
+    font: 700 clamp(2rem,4vw,3rem) var(--hd);
+    line-height: 1.2;
+    margin: 15px 0;
+    color: #fff;
+}
+
+.accessibility-content > p {
+    color: var(--tx);
+    line-height: 1.9;
+}
+
+.accessibility-points {
+    display: grid;
+    gap: 13px;
+    margin-top: 25px;
+}
+
+.accessibility-point {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 15px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.accessibility-point .point-icon {
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.accessibility-point h3 {
+    font: 700 1rem var(--hd);
+    margin: 0 0 5px;
+    color: #fff;
+}
+
+.accessibility-point p {
+    color: var(--tx);
+    font-size: .85rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ACCESSIBILITY HIGHLIGHTS */
+
+.accessibility-highlights {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.accessibility-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.accessibility-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--cy);
+    box-shadow: 0 12px 30px rgba(34,211,238,.12);
+}
+
+.accessibility-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+}
+
+.accessibility-card:hover img {
+    transform: scale(1.045);
+}
+
+.accessibility-card-content {
+    padding: 18px;
+}
+
+.accessibility-card h3 {
+    color: #fff;
+    font: 700 1.05rem var(--hd);
+    margin: 0 0 8px;
+}
+
+.accessibility-card p {
+    color: var(--tx);
+    font-size: .86rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* FIVE SENSES */
+
+.senses-intro {
+    margin-bottom: 22px;
+}
+
+.home-page .senses {
+    margin-top: 20px;
+}
+
+.home-page .sense {
+    transition: .3s ease;
+    min-height: 110px;
+    justify-content: center;
+}
+
+.home-page .sense:hover {
+    border-color: var(--cy);
+    background: rgba(34,211,238,.1);
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(34,211,238,.12);
+}
+
+/* PROJECT SECTION */
+
+.project-section {
+    margin-top: 75px;
+}
+
+.project-section .g {
+    margin-top: 22px;
+}
+
+/* ABOUT */
+
+.about-section {
+    padding: 35px;
+    background: linear-gradient(
+        120deg,
+        rgba(34,211,238,.06),
+        rgba(139,92,246,.07)
+    );
+    border: 1px solid var(--line);
+    border-radius: 22px;
+}
+
+.about-intro {
+    max-width: 850px;
+    color: var(--tx);
+    line-height: 1.9;
+}
+
+.project-summaries {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+    margin: 22px 0 35px;
+}
+
+.project-summary {
+    display: flex;
+    gap: 13px;
+    padding: 16px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: .25s ease;
+}
+
+.project-summary:hover {
+    transform: translateY(-4px);
+    border-color: var(--cy);
+}
+
+.project-summary .summary-icon {
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.project-summary h3 {
+    margin: 0 0 7px;
+    color: #fff;
+    font: 700 1rem var(--hd);
+}
+
+.project-summary p {
+    margin: 0;
+    color: var(--tx);
+    font-size: .85rem;
+    line-height: 1.7;
+}
+
+.about-how {
+    margin: 25px 0 10px;
+    font: 700 1.25rem var(--hd);
+    color: #fff;
+}
+
+/* CLOSING MESSAGE */
+
+.home-closing {
+    padding: 55px 25px;
+    text-align: center;
+    border-radius: 23px;
+    background:
+        linear-gradient(110deg,
+            rgba(8,22,42,.94),
+            rgba(25,30,65,.93)),
+        url("https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1400&q=80")
+        center/cover;
+    border: 1px solid var(--line);
+}
+
+.home-closing h2 {
+    color: #fff;
+    font: 700 clamp(1.8rem,4vw,2.8rem) var(--hd);
+    margin: 12px 0;
+}
+
+.home-closing p {
+    color: #cbd5e1;
+    max-width: 650px;
+    margin: 0 auto 25px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   JAVASCRIPT INTERACTION STYLES
+========================================= */
+
+/* Scroll reveal */
+
+.home-page.js-active .js-reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity .65s ease,
+        transform .65s cubic-bezier(.2,.7,.2,1);
+}
+
+.home-page.js-active .js-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Interactive project cards */
+
+.home-page .project-section .g > .card {
+    position: relative;
+    transform-style: preserve-3d;
+    transition:
+        transform .2s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+    will-change: transform;
+}
+
+.home-page .project-section .g > .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        circle at var(--glow-x,50%) var(--glow-y,50%),
+        rgba(34,211,238,.16),
+        transparent 55%
+    );
+    transition: opacity .25s ease;
+}
+
+.home-page .project-section .g > .card:hover::after {
+    opacity: 1;
+}
+
+.home-page .project-section .g > .card:hover {
+    border-color: var(--cy);
+    box-shadow: 0 15px 35px rgba(34,211,238,.14);
+}
+
+/* Image fallback */
+
+.image-fallback {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(34,211,238,.2), transparent 45%),
+        linear-gradient(135deg,#101c35,#20234b);
+}
+
+.image-fallback img {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .accessibility-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .accessibility-image,
+    .accessibility-image img {
+        min-height: 300px;
+    }
+
+    .accessibility-highlights {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .home-page section {
+        margin: 48px 0;
+    }
+
+    .home-hero {
+        padding: 50px 20px 30px;
+        min-height: 480px;
+        background-position: 60% center;
+    }
+
+    .home-hero .st {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .accessibility-highlights {
+        grid-template-columns: 1fr;
+    }
+
+    .project-summaries {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section {
+        padding: 22px;
+    }
+
+    .accessibility-image,
+    .accessibility-image img {
+        min-height: 240px;
+    }
+}
+
+/* Reduced motion support */
+
+@media(prefers-reduced-motion: reduce) {
+    .home-page.js-active .js-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .home-page .project-section .g > .card,
+    .accessibility-card,
+    .home-page .sense,
+    .project-summary {
+        transition: none;
+        transform: none;
+    }
+}
+</style>
+
+
+<div class="w home-page">
+
+    <!-- ==================================
+         HERO
+    =================================== -->
+
+    <section class="home-hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                COMPUTER SCIENCE DEPARTMENT • 2026
+            </span>
+
+            <h1>
+                A World of Senses.
+                <span>A Place for Everyone.</span>
+            </h1>
+
+            <p>
+                Discover five student-built projects inspired by
+                the human senses. An interactive exhibition
+                celebrating creativity, technology and the idea
+                that understanding should have no barriers.
+            </p>
+
+            <div class="row left">
+
+                <a class="btn" href="{% url 'projects' %}">
+                    Explore Exhibition →
+                </a>
+
+                {% if featured %}
+                <a class="btn o" href="{% url 'project' featured.slug %}">
+                    Try Featured Project
+                </a>
+                {% endif %}
+
+            </div>
+
+            <div class="st">
+
+                <div>
+                    <b>{{ projects|length }}</b>
+                    Projects
+                </div>
+
+                <div>
+                    <b>5</b>
+                    Human Senses
+                </div>
+
+                <div>
+                    <b>6</b>
+                    Slides Each
+                </div>
+
+                <div>
+                    <b>100%</b>
+                    Student Built
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         ACCESSIBILITY INTRODUCTION
+    =================================== -->
+
+    <section class="accessibility-section">
+
+        <div class="accessibility-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1560252829-804f1aedf1be?auto=format&fit=crop&w=1000&q=85"
+                alt="People communicating and learning together"
+                loading="lazy"
+            >
+
+        </div>
+
+        <div class="accessibility-content">
+
+            <span class="badge">
+                AN EXHIBITION WITHOUT BARRIERS
+            </span>
+
+            <h2>
+                Understanding Beyond Boundaries.
+            </h2>
+
+            <p>
+                Everyone experiences and understands the world
+                differently. We believe that shouldn't stop
+                anyone from exploring, learning or being part
+                of something new.
+            </p>
+
+            <p>
+                Our exhibition brings technology and inclusion
+                together by offering different ways to understand
+                the projects, making the experience more welcoming
+                for visitors with different abilities.
+            </p>
+
+            <div class="accessibility-points">
+
+                <div class="accessibility-point">
+
+                    <span class="point-icon">🤟</span>
+
+                    <div>
+                        <h3>Sign Language Explanations</h3>
+                        <p>
+                            Dedicated sign-language video
+                            explanations to help deaf and
+                            hard-of-hearing visitors understand
+                            the projects.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="accessibility-point">
+
+                    <span class="point-icon">💬</span>
+
+                    <div>
+                        <h3>Multiple Ways to Learn</h3>
+                        <p>
+                            Explore project explanations through
+                            video, written information and
+                            visual presentations.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="accessibility-point">
+
+                    <span class="point-icon">🌍</span>
+
+                    <div>
+                        <h3>Awareness for Everyone</h3>
+                        <p>
+                            Helping all visitors appreciate
+                            different abilities and perspectives
+                            through technology.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         ACCESSIBILITY HIGHLIGHTS
+    =================================== -->
+
+    <section>
+
+        <span class="badge">OUR VISION</span>
+
+        <h2 class="sec section-heading">
+            Technology Should Bring Us Together.
+        </h2>
+
+        <p class="section-description">
+            We want everyone to have the opportunity to
+            experience this exhibition. Here are some of the
+            ways we're making information easier to access
+            and understand.
         </p>
 
-        <div class="row">
-            <a class="btn" href="{% url 'projects' %}">
-                Explore Exhibition →
-            </a>
+        <div class="accessibility-highlights">
 
-            {% if featured %}
-            <a class="btn o" href="{% url 'project' featured.slug %}">
-                Try Featured Project
-            </a>
-            {% endif %}
+            <article class="accessibility-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1591522810850-58128c5fb089?auto=format&fit=crop&w=800&q=85"
+                    alt="Sign language communication"
+                    loading="lazy"
+                >
+
+                <div class="accessibility-card-content">
+
+                    <h3>Sign Language</h3>
+
+                    <p>
+                        Alternative video explanations help
+                        visitors who communicate through
+                        sign language.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="accessibility-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1584697964403-2e7a5a9c5a4b?auto=format&fit=crop&w=800&q=85"
+                    alt="Educational reading and learning"
+                    loading="lazy"
+                >
+
+                <div class="accessibility-card-content">
+
+                    <h3>Visual Learning</h3>
+
+                    <p>
+                        Images, demonstrations and presentations
+                        make complex project ideas easier to
+                        understand.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="accessibility-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85"
+                    alt="Person exploring digital information"
+                    loading="lazy"
+                >
+
+                <div class="accessibility-card-content">
+
+                    <h3>Clear Explanations</h3>
+
+                    <p>
+                        Written information and structured
+                        explanations give visitors another way
+                        to explore each project.
+                    </p>
+
+                </div>
+
+            </article>
+
         </div>
 
-        <div class="st">
-            <div><b>{{ projects|length }}</b>Projects</div>
-            <div><b>5</b>Human Senses</div>
-            <div><b>6</b>Slides Each</div>
-            <div><b>100%</b>Student Built</div>
-        </div>
-    </div>
+    </section>
 
 
-    <!-- FIVE SENSES -->
+    <!-- ==================================
+         FIVE SENSES
+    =================================== -->
+
     <section>
-        <h2 class="sec">The Five Senses</h2>
+
+        <span class="badge">EXPLORE THE EXHIBITION</span>
+
+        <h2 class="sec section-heading">
+            Five Senses. Five Projects.
+        </h2>
+
+        <p class="section-description">
+            Each project explores a different human sense
+            through creativity, programming and interactive
+            technology. Choose a sense to begin exploring.
+        </p>
 
         <div class="senses">
 
             {% for p in projects %}
-            <a class="sense on" href="{% url 'project' p.slug %}">
+
+            <a class="sense on"
+               href="{% url 'project' p.slug %}">
 
                 <span>{{ p.icon }}</span>
 
@@ -64,62 +790,140 @@
                     {{ p.category }}
                 {% endif %}
 
-                <small>Project {{ p.number|stringformat:"02d" }}</small>
+                <small>
+                    Project {{ p.number|stringformat:"02d" }}
+                </small>
 
             </a>
+
             {% empty %}
+
                 <p>Projects will appear here soon.</p>
+
             {% endfor %}
 
         </div>
+
     </section>
 
 
-    <!-- FEATURED PROJECT -->
+    <!-- ==================================
+         FEATURED PROJECT
+    =================================== -->
+
     {% if featured %}
-    <section>
-        <h2 class="sec">Featured Project</h2>
+
+    <section class="project-section">
+
+        <span class="badge">TAKE A CLOSER LOOK</span>
+
+        <h2 class="sec section-heading">
+            Featured Project
+        </h2>
 
         <div class="g">
+
             {% include "app/partials/_card.html" with p=featured %}
+
         </div>
+
     </section>
+
     {% endif %}
 
 
-    <!-- ALL PROJECTS -->
-    <section>
-        <h2 class="sec">Explore All Projects</h2>
+    <!-- ==================================
+         ALL PROJECTS
+    =================================== -->
+
+    <section class="project-section">
+
+        <span class="badge">THE EXHIBITION</span>
+
+        <h2 class="sec section-heading">
+            Explore All Projects
+        </h2>
+
+        <p class="section-description">
+            Discover what our students have created.
+            Explore the interactive demonstrations and
+            learn the science behind each project.
+        </p>
 
         <div class="g">
 
             {% for p in projects %}
+
                 {% include "app/partials/_card.html" %}
+
             {% empty %}
+
                 <p>No projects have been added yet.</p>
+
             {% endfor %}
 
         </div>
+
     </section>
 
 
-    <!-- ABOUT -->
-    <section id="about">
+    <!-- ==================================
+         CLOSING MESSAGE
+    =================================== -->
 
-        <h2 class="sec">About the Exhibition</h2>
+    <section class="home-closing">
+
+        <span class="badge">
+            ONE EXHIBITION. MANY PERSPECTIVES.
+        </span>
+
+        <h2>
+            Different Abilities.<br>
+            One Connected World.
+        </h2>
+
+        <p>
+            Technology is at its best when it brings people
+            together. Explore, discover and understand the
+            world of the five human senses in your own way.
+        </p>
+
+        <a class="btn" href="{% url 'projects' %}">
+            Start Exploring →
+        </a>
+
+    </section>
+
+
+    <!-- ==================================
+         ABOUT THE EXHIBITION
+    =================================== -->
+
+    <section id="about" class="about-section">
+
+        <span class="badge">WHO WE ARE</span>
+
+        <h2 class="sec section-heading">
+            About the Exhibition
+        </h2>
 
         <p class="about-intro">
-            This exhibition brings together five interactive
+            This exhibition brings together five student-built
             projects, each inspired by one of the human senses.
 
             From sound-reactive plants to motion-detecting snakes,
-            each project demonstrates how hardware, programming
-            and creative engineering can recreate aspects of
-            human perception.
+            every project demonstrates creativity, hardware,
+            programming and engineering.
+
+            Beyond showcasing technology, our website aims to
+            make the exhibition understandable and welcoming
+            for people with different abilities through
+            alternative explanations and accessible content.
         </p>
 
 
         <!-- PROJECT SUMMARIES -->
+
         <h3 class="about-how">Our Projects</h3>
 
         <div class="project-summaries">
@@ -128,11 +932,16 @@
 
             <article class="project-summary">
 
-                <span class="summary-icon">{{ p.icon }}</span>
+                <span class="summary-icon">
+                    {{ p.icon }}
+                </span>
 
                 <div>
+
                     <h3>{{ p.name }}</h3>
+
                     <p>{{ p.description }}</p>
+
                 </div>
 
             </article>
@@ -143,36 +952,76 @@
 
 
         <!-- INSTRUCTIONS -->
+
         <h3 class="about-how">How to Explore</h3>
 
         <div class="g steps">
 
             <div class="card">
+
                 <span class="cb">
-                    <span class="lg nm">01. Scan QR</span>
-                    <span class="d">Open the exhibition website on your device.</span>
+
+                    <span class="lg nm">
+                        01. Scan QR
+                    </span>
+
+                    <span class="d">
+                        Open the exhibition website on your device.
+                    </span>
+
                 </span>
+
             </div>
 
-            <div class="card">
-                <span class="cb">
-                    <span class="lg nm">02. Pick a Project</span>
-                    <span class="d">Choose any of the five interactive projects.</span>
-                </span>
-            </div>
 
             <div class="card">
+
                 <span class="cb">
-                    <span class="lg nm">03. Try the Demo</span>
-                    <span class="d">Explore the interactive 3D environment.</span>
+
+                    <span class="lg nm">
+                        02. Pick a Project
+                    </span>
+
+                    <span class="d">
+                        Choose any of the five interactive projects.
+                    </span>
+
                 </span>
+
             </div>
 
+
             <div class="card">
+
                 <span class="cb">
-                    <span class="lg nm">04. Learn</span>
-                    <span class="d">Watch the explanation and explore the slides.</span>
+
+                    <span class="lg nm">
+                        03. Try the Demo
+                    </span>
+
+                    <span class="d">
+                        Explore the interactive 3D environment.
+                    </span>
+
                 </span>
+
+            </div>
+
+
+            <div class="card">
+
+                <span class="cb">
+
+                    <span class="lg nm">
+                        04. Learn
+                    </span>
+
+                    <span class="d">
+                        Watch the explanations and explore the slides.
+                    </span>
+
+                </span>
+
             </div>
 
         </div>
@@ -180,5 +1029,297 @@
     </section>
 
 </div>
+
+
+<!-- =========================================
+     HOMEPAGE JAVASCRIPT
+========================================= -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const page = document.querySelector(".home-page");
+
+    if (!page) return;
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    page.classList.add("js-active");
+
+
+    /* =====================================
+       1. SCROLL REVEAL
+    ===================================== */
+
+    const revealElements = page.querySelectorAll(`
+        .home-page > section,
+        .accessibility-point,
+        .accessibility-card,
+        .project-section .g > .card,
+        .project-summary
+    `);
+
+    revealElements.forEach((element, index) => {
+
+        element.classList.add("js-reveal");
+
+        element.style.transitionDelay =
+            `${(index % 4) * 70}ms`;
+
+    });
+
+    if ("IntersectionObserver" in window && !reduceMotion) {
+
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("is-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -35px 0px"
+            }
+        );
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+
+    } else {
+
+        revealElements.forEach(element => {
+            element.classList.add("is-visible");
+        });
+
+    }
+
+
+    /* =====================================
+       2. 3D PROJECT CARD TILT
+    ===================================== */
+
+    const cards = page.querySelectorAll(
+        ".project-section .g > .card"
+    );
+
+    const canHover = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    if (canHover && !reduceMotion) {
+
+        cards.forEach(card => {
+
+            card.addEventListener("pointermove", function (event) {
+
+                const rect = card.getBoundingClientRect();
+
+                const x = (event.clientX - rect.left) / rect.width;
+                const y = (event.clientY - rect.top) / rect.height;
+
+                const rotateY = (x - 0.5) * 5;
+                const rotateX = (0.5 - y) * 5;
+
+                card.style.transform = `
+                    perspective(900px)
+                    translateY(-4px)
+                    rotateX(${rotateX}deg)
+                    rotateY(${rotateY}deg)
+                `;
+
+                card.style.setProperty(
+                    "--glow-x",
+                    `${x * 100}%`
+                );
+
+                card.style.setProperty(
+                    "--glow-y",
+                    `${y * 100}%`
+                );
+
+            });
+
+            card.addEventListener("pointerleave", function () {
+
+                card.style.transform = "";
+
+                card.style.removeProperty("--glow-x");
+                card.style.removeProperty("--glow-y");
+
+            });
+
+        });
+
+    }
+
+
+    /* =====================================
+       3. ANIMATED HERO STATISTICS
+    ===================================== */
+
+    const stats = page.querySelectorAll(
+        ".home-hero .st b"
+    );
+
+    function animateStat(element) {
+
+        const original = element.textContent.trim();
+
+        const match = original.match(/^(\d+)(.*)$/);
+
+        if (!match) return;
+
+        const target = Number(match[1]);
+        const suffix = match[2];
+
+        const duration = 850;
+        const startTime = performance.now();
+
+        function update(now) {
+
+            const progress = Math.min(
+                (now - startTime) / duration,
+                1
+            );
+
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            const value = Math.round(target * eased);
+
+            element.textContent = value + suffix;
+
+            if (progress < 1) {
+
+                requestAnimationFrame(update);
+
+            } else {
+
+                element.textContent = original;
+
+            }
+
+        }
+
+        requestAnimationFrame(update);
+
+    }
+
+    if ("IntersectionObserver" in window && !reduceMotion) {
+
+        const statsObserver = new IntersectionObserver(
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        animateStat(entry.target);
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.7
+            }
+        );
+
+        stats.forEach(stat => {
+            statsObserver.observe(stat);
+        });
+
+    }
+
+
+    /* =====================================
+       4. HERO PARALLAX
+    ===================================== */
+
+    const hero = page.querySelector(".home-hero");
+
+    if (hero && !reduceMotion && canHover) {
+
+        let ticking = false;
+
+        window.addEventListener("scroll", function () {
+
+            if (ticking) return;
+
+            ticking = true;
+
+            requestAnimationFrame(function () {
+
+                const rect = hero.getBoundingClientRect();
+
+                const offset = Math.max(
+                    -24,
+                    Math.min(24, -rect.top * 0.035)
+                );
+
+                hero.style.backgroundPosition =
+                    `center, center calc(50% + ${offset}px)`;
+
+                ticking = false;
+
+            });
+
+        }, {
+            passive: true
+        });
+
+    }
+
+
+    /* =====================================
+       5. BROKEN IMAGE FALLBACK
+    ===================================== */
+
+    const images = page.querySelectorAll(`
+        .accessibility-image img,
+        .accessibility-card img
+    `);
+
+    images.forEach(img => {
+
+        function handleError() {
+
+            const wrapper = img.closest(
+                ".accessibility-image, .accessibility-card"
+            );
+
+            if (wrapper) {
+                wrapper.classList.add("image-fallback");
+            }
+
+        }
+
+        img.addEventListener("error", handleError, {
+            once: true
+        });
+
+        if (img.complete && img.naturalWidth === 0) {
+            handleError();
+        }
+
+    });
+
+});
+</script>
 
 {% endblock %}
