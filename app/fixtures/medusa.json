@@ -1,0 +1,73 @@
+[
+  {
+    "model": "app.project",
+    "pk": 4,
+    "fields": {
+      "number": 4,
+      "slug": "medusas-gaze",
+      "name": "Medusa's Gaze",
+      "category": "Sense of Sight",
+      "tagline": "When the eyes detect movement, the snakes awaken",
+      "description": "A laptop camera watches for motion. When something moves nearby, Medusa's snakes come alive in the 3D scene — a model of the sense of sight.",
+      "icon": "👁️",
+      "grad_start": "#E2E8F0",
+      "grad_end": "#64748B",
+      "world_key": "sight",
+      "featured": false,
+      "video_url": "",
+      "slides": [
+        {
+          "title": "Introduction",
+          "points": [
+            "Medusa's Gaze is our model of the sense of sight: a face that watches, and snakes that move when they see motion.",
+            "It uses a camera (or simulated motion buttons) instead of buttons you have to press.",
+            "Wow factor: the snakes react only when something moves in front of the eyes."
+          ]
+        },
+        {
+          "title": "Problem Statement",
+          "points": [
+            "Many devices only react to buttons or fixed sensors.",
+            "Sight is hard to show in a simple demo because it needs vision, not just a single number.",
+            "We wanted a clear, visual way to show detection: still vs movement."
+          ]
+        },
+        {
+          "title": "How It Works",
+          "points": [
+            "1. The camera (or a demo button) provides a stream of images.",
+            "2. The program compares frames and measures how much changed.",
+            "3. If the change is above a threshold, motion is detected.",
+            "4. That signal drives the 3D snakes so they writhe when something is 'seen'."
+          ]
+        },
+        {
+          "title": "Technologies Used",
+          "points": [
+            "Laptop / webcam: the eye of the project",
+            "Browser APIs (getUserMedia + canvas): capture and compare frames",
+            "JavaScript motion scoring: turns pixel changes into a 0–1 level",
+            "Three.js: 3D Medusa head and animated snakes",
+            "Django: this interactive exhibition website"
+          ]
+        },
+        {
+          "title": "Real-World Applications",
+          "points": [
+            "Security: cameras that react when someone approaches",
+            "Accessibility: interfaces that respond to movement, not only clicks",
+            "Robotics: robots that turn or act when they detect motion",
+            "Education: show students how 'seeing' can control a machine"
+          ]
+        },
+        {
+          "title": "Conclusion & Creators",
+          "points": [
+            "Medusa's Gaze shows how a simple motion signal can bring a mythic figure to life.",
+            "Created by: Team Sight - Class 12 (edit in admin)"
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,39 @@
+{% extends "app/base.html" %}
+{% block content %}<div class="w">
+<div class="hero"><span class="badge">SCHOOL COMPUTER FAIR • 2026</span>
+<h1>Computer Department : The 5 Human Senses</h1>
+<p>Student-built projects that explore how we see, hear, smell, taste and touch. Try the interactive demos and learn how each sense was turned into a machine.</p>
+<div class="row"><a class="btn" href="{% url 'projects' %}">Explore Exhibition →</a>
+{% if featured %}<a class="btn o" href="{% url 'project' featured.slug %}">Try the featured demo</a>{% endif %}</div>
+<div class="st"><div><b>{{ projects|length }}</b>Projects</div><div><b>5</b>Human Senses</div><div><b>6</b>Slides Each</div><div><b>100%</b>Student Built</div></div></div>
+
+<section><h2 class="sec">The Five Senses</h2><div class="senses">
+{% for p in projects %}
+  {% if p.category == "Sense of Hearing" %}
+    <a class="sense on" href="{% url 'project' p.slug %}"><span>👂</span>Hearing<small>Project {{ p.number|stringformat:"02d" }}</small></a>
+  {% elif p.category == "Sense of Taste" %}
+    <a class="sense on" href="{% url 'project' p.slug %}"><span>👅</span>Taste<small>Project {{ p.number|stringformat:"02d" }}</small></a>
+  {% elif p.category == "Sense of Smell" %}
+    <a class="sense on" href="{% url 'project' p.slug %}"><span>👃</span>Smell<small>Project {{ p.number|stringformat:"02d" }}</small></a>
+  {% endif %}
+{% endfor %}
+<div class="sense"><span>👁️</span>Sight<small>Coming soon</small></div>
+{% if "Sense of Smell" not in cats %}<div class="sense"><span>👃</span>Smell<small>Coming soon</small></div>{% endif %}
+<div class="sense"><span>✋</span>Touch<small>Coming soon</small></div>
+</div></section>
+
+{% if featured %}<section><h2 class="sec">Featured Project</h2><div class="g">{% include "app/partials/_card.html" with p=featured %}</div></section>{% endif %}
+
+<section><h2 class="sec">All Projects</h2><div class="g">
+{% for p in projects %}{% include "app/partials/_card.html" %}{% endfor %}
+<div class="card soon"><span class="cb"><span class="lg nm">More projects coming soon</span><span class="d">New student builds will appear here.</span></span></div>
+</div></section>
+
+<section id="about"><h2 class="sec">About the Exhibition</h2>
+<div class="g steps">
+<div class="card"><span class="cb"><span class="lg nm">Scan QR</span><span class="d">Open this page on your phone.</span></span></div>
+<div class="card"><span class="cb"><span class="lg nm">Pick Project</span><span class="d">Choose a project card.</span></span></div>
+<div class="card"><span class="cb"><span class="lg nm">Try the demo</span><span class="d">Watch the 3D world react.</span></span></div>
+<div class="card"><span class="cb"><span class="lg nm">Read Slides</span><span class="d">Learn how it was built.</span></span></div>
+</div></section></div>
+{% endblock %}

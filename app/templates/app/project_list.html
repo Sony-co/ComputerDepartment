@@ -1,0 +1,6 @@
+{% extends "app/base.html" %}
+{% block title %}Projects • Computer Department{% endblock %}
+{% block content %}<div class="w"><section><h1>Project Directory</h1>
+<p>Choose a world. Every project has its own 3D environment and six-slide presentation.</p>
+<div class="g">{% for p in projects %}{% include "app/partials/_card.html" %}{% endfor %}</div></section></div>
+{% endblock %}

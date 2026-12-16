@@ -1,0 +1,73 @@
+[
+ {
+  "model": "app.project",
+  "fields": {
+   "number": 3,
+   "slug": "smelling-butterfly",
+   "name": "The Smelling Butterfly",
+   "category": "Sense of Smell",
+   "tagline": "A butterfly that flaps its wings when it smells gas",
+   "description": "An Arduino Uno and an MQ-2 gas sensor let a butterfly smell the air. When gas or smoke is detected, a buzzer sounds and a motor makes the butterfly flap its wings.",
+   "icon": "🦋",
+   "grad_start": "#FBBF24",
+   "grad_end": "#F97316",
+   "world_key": "smell",
+   "featured": false,
+   "video_url": "",
+   "slides": [
+    {
+     "title": "Introduction",
+     "points": [
+      "The Smelling Butterfly is our model of the sense of smell: a butterfly that reacts when it detects gas in the air.",
+      "It uses an MQ-2 gas sensor to 'smell' and a motor to flap the butterfly's wings.",
+      "Wow factor: the butterfly stays calm in clean air and flaps the moment gas or smoke appears."
+     ]
+    },
+    {
+     "title": "Problem Statement",
+     "points": [
+      "Gas leaks and smoke are dangerous because we often cannot smell them in time.",
+      "Smell is chemical, so it is hard to show with a simple switch or light.",
+      "We wanted a clear, friendly way to show how a sensor can smell and warn us."
+     ]
+    },
+    {
+     "title": "How It Works",
+     "points": [
+      "1. The MQ-2 sensor's heated element reacts to gas or smoke in the air.",
+      "2. It sends an analog voltage to pin A0 on the Arduino.",
+      "3. The Arduino compares the reading with a limit.",
+      "4. If the reading is too high, the buzzer sounds and the transistor switches on the motor.",
+      "5. The motor flaps the butterfly's wings until the air is clear again."
+     ]
+    },
+    {
+     "title": "Technologies Used",
+     "points": [
+      "Arduino Uno: the brain that reads the sensor and decides",
+      "MQ-2 gas sensor: the 'nose' of the project",
+      "Buzzer: sounds the gas alarm",
+      "6V DC motor with a TIP120 transistor, 1k resistor and 1N4007 diode: flaps the wings",
+      "Three.js and Django: this interactive website"
+     ]
+    },
+    {
+     "title": "Real-World Applications",
+     "points": [
+      "Home safety: detect LPG or gas leaks in kitchens",
+      "Fire safety: warn about smoke early",
+      "Factories and labs: monitor dangerous air",
+      "Education: show students how sensors can smell"
+     ]
+    },
+    {
+     "title": "Conclusion & Creators",
+     "points": [
+      "The Smelling Butterfly shows how a simple gas sensor can create a living, reactive model that warns us about danger.",
+      "Created by: (add your team name in the admin)"
+     ]
+    }
+   ]
+  }
+ }
+]

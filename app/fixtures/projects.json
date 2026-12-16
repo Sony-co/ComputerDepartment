@@ -1,0 +1,143 @@
+[
+  {
+    "model": "app.project",
+    "pk": 1,
+    "fields": {
+      "number": 1,
+      "slug": "listening-lotus",
+      "name": "The Listening Lotus",
+      "category": "Sense of Hearing",
+      "tagline": "A flower that opens when you speak",
+      "description": "An Arduino Uno and a sound sensor let a lotus hear. It opens when someone speaks and closes when it is quiet.",
+      "icon": "🪷",
+      "grad_start": "#F472B6",
+      "grad_end": "#8B5CF6",
+      "world_key": "voice",
+      "featured": true,
+      "video_url": "",
+      "slides": [
+        {
+          "title": "Introduction",
+          "points": [
+            "The Listening Lotus is our model of the sense of hearing: a flower that opens when it hears you speak and closes when it is quiet.",
+            "Made for anyone curious about how machines can sense sound.",
+            "Wow factor: no buttons and no touch, just your voice."
+          ]
+        },
+        {
+          "title": "Problem Statement",
+          "points": [
+            "Most devices need buttons or touchscreens.",
+            "Touch controls are hard for people with limited mobility.",
+            "Sensors feel like magic because the signal is invisible."
+          ]
+        },
+        {
+          "title": "How It Works",
+          "points": [
+            "1. Your voice makes the air vibrate.",
+            "2. The sound sensor turns the vibration into a changing voltage.",
+            "3. The Arduino Uno measures how loud it is.",
+            "4. Above the threshold, the servo opens the lotus. After 3 seconds of silence it closes."
+          ]
+        },
+        {
+          "title": "Technologies Used",
+          "points": [
+            "Arduino Uno: the brain that reads the sensor and decides",
+            "Sound sensor module: the ear of the project",
+            "Servo motor: moves the petals",
+            "Arduino IDE (C++): the program on the board",
+            "Three.js and Django: this interactive website"
+          ]
+        },
+        {
+          "title": "Real-World Applications",
+          "points": [
+            "Smart homes: lights and fans that react to voice",
+            "Accessibility: hands-free control for everyone",
+            "Classrooms: show when the room gets too noisy"
+          ]
+        },
+        {
+          "title": "Conclusion & Creators",
+          "points": [
+            "The Listening Lotus shows how a tiny board can hear, decide and move.",
+            "Created by: Team Alpha - Class 12A (edit in admin)"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "model": "app.project",
+    "pk": 2,
+    "fields": {
+      "number": 2,
+      "slug": "hungry-pitcher",
+      "name": "The Hungry Pitcher",
+      "category": "Sense of Taste",
+      "tagline": "A pitcher plant that closes when it tastes food",
+      "description": "An Arduino Uno and a pH sensor let a pitcher plant taste. It closes its lid and sounds an alarm when it detects the right chemistry.",
+      "icon": "🪴",
+      "grad_start": "#34D399",
+      "grad_end": "#059669",
+      "world_key": "taste",
+      "featured": true,
+      "video_url": "",
+      "slides": [
+        {
+          "title": "Introduction",
+          "points": [
+            "The Hungry Pitcher is our model of the sense of taste: a plant that closes when it detects something edible.",
+            "It uses a pH sensor to 'taste' liquids and a servo to close the pitcher.",
+            "Wow factor: the plant reacts only when the chemistry is right — just like real carnivorous plants."
+          ]
+        },
+        {
+          "title": "Problem Statement",
+          "points": [
+            "Most machines cannot tell the difference between water and food.",
+            "Taste is hard to measure because it is chemical, not physical like sound or light.",
+            "We wanted a clear, visual way to show how sensors can detect chemistry."
+          ]
+        },
+        {
+          "title": "How It Works",
+          "points": [
+            "1. The pH probe is dipped into a liquid.",
+            "2. The pH module turns the chemical signal into a voltage.",
+            "3. The Arduino reads the voltage and calculates the pH value.",
+            "4. If the pH is in the 'food' range, the servo closes the pitcher and the buzzer sounds."
+          ]
+        },
+        {
+          "title": "Technologies Used",
+          "points": [
+            "Arduino Uno: the brain that reads the sensor and decides",
+            "pH sensor module + probe: the 'tongue' of the project",
+            "Servo motor (180°): closes the pitcher lid",
+            "Buzzer: sounds an alarm when food is detected",
+            "Three.js and Django: this interactive website"
+          ]
+        },
+        {
+          "title": "Real-World Applications",
+          "points": [
+            "Smart agriculture: check soil or water quality automatically",
+            "Food safety: detect spoiled or acidic liquids",
+            "Education: show students how chemistry can control machines",
+            "Environmental monitoring: test water pollution"
+          ]
+        },
+        {
+          "title": "Conclusion & Creators",
+          "points": [
+            "The Hungry Pitcher shows how a simple chemical sensor can create a living, reactive plant.",
+            "Created by: Team Beta - Class 12A (edit in admin)"
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "model": "app.project",
+    "pk": 5,
+    "fields": {
+      "number": 5,
+      "slug": "touch-me-not",
+      "name": "Touch Me Not",
+      "category": "Sense of Touch",
+      "tagline": "Two flowers that spin opposite ways when you touch them",
+      "description": "Touch the left flower and it spins clockwise. Touch the right flower and it spins anti-clockwise. A simple model of the sense of touch.",
+      "icon": "🌸",
+      "grad_start": "#F472B6",
+      "grad_end": "#FB923C",
+      "world_key": "touch",
+      "featured": false,
+      "video_url": "",
+      "slides": [
+        {
+          "title": "Introduction",
+          "points": [
+            "Touch Me Not is our model of the sense of touch: contact makes something move.",
+            "Two flowers react differently — one clockwise, one anti-clockwise.",
+            "Wow factor: you can click the 3D flowers or use the buttons."
+          ]
+        },
+        {
+          "title": "Problem Statement",
+          "points": [
+            "Touch is easy to feel but hard to show as a clean machine reaction.",
+            "We wanted opposite responses so the idea of 'which sensor' is obvious.",
+            "Real touch-me-not plants fold when touched — we use spin instead."
+          ]
+        },
+        {
+          "title": "How It Works",
+          "points": [
+            "1. You touch a flower (screen click or physical sensor in the real build).",
+            "2. The system detects which side was touched.",
+            "3. Left → motor command for clockwise spin.",
+            "4. Right → motor command for anti-clockwise spin."
+          ]
+        },
+        {
+          "title": "Technologies Used",
+          "points": [
+            "Touch / pressure sensors or push buttons on each flower",
+            "Arduino Uno: reads which input fired",
+            "DC motors or servos: spin each flower head",
+            "Three.js: interactive 3D demo on this site",
+            "Django: exhibition website"
+          ]
+        },
+        {
+          "title": "Real-World Applications",
+          "points": [
+            "Robotics: different actions for different touch zones",
+            "UI design: left vs right controls",
+            "Accessibility: large touch targets with clear feedback",
+            "Education: show cause and effect for the sense of touch"
+          ]
+        },
+        {
+          "title": "Conclusion & Creators",
+          "points": [
+            "Touch Me Not shows how a simple contact signal can drive clear motion.",
+            "Created by: Team Touch - Class 12 (edit in admin)"
+          ]
+        }
+      ]
+    }
+  }
+]

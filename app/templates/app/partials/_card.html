@@ -1,0 +1,6 @@
+<a class="card" href="{% url 'project' p.slug %}">
+<span class="th" style="background:linear-gradient(135deg,{{ p.grad_start }},{{ p.grad_end }})">
+<span class="tag">{{ p.category }}</span>{% if p.featured %}<span class="live">★ FEATURED</span>{% endif %}
+<span class="ico">{{ p.icon }}</span><span class="num">{{ p.number|stringformat:"02d" }}</span></span>
+<span class="cb"><span class="lg nm">{{ p.name }}</span><span class="sub">{{ p.tagline }}</span>
+<span class="d">{{ p.description }}</span><span class="go">Explore Project →</span></span></a>

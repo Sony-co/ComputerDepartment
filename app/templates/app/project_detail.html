@@ -1,0 +1,102 @@
+{% extends "app/base.html" %}{% load static %}
+{% block title %}{{ project.name }} • Computer Department{% endblock %}
+{% block content %}<div class="w">
+<div class="phead"><div><span class="eyebrow">PROJECT {{ project.number|stringformat:"02d" }} • {{ project.category }}</span>
+<h1>{{ project.name }}</h1></div><a class="btn o" href="{% url 'projects' %}">← Back to Projects</a></div>
+<div class="row left">{% if prev %}<a class="btn o" href="{% url 'project' prev.slug %}">← Prev Project</a>{% endif %}
+{% if next %}<a class="btn o" href="{% url 'project' next.slug %}">Next Project →</a>{% endif %}</div>
+<div class="split">
+<div id="stage"><div class="cvw"><canvas id="cv"></canvas>
+<div class="hud">
+  <span id="st" class="pill">● READY</span>
+  <span id="lt" class="pill">—</span>
+</div>
+<div class="meter"><i id="mt"></i><b class="tm" id="tm"></b></div></div>
+
+{% if project.world_key == "taste" %}
+<div class="ctl">
+  <button class="btn o" data-ph="7.0" data-note="Water (pH ~7): neutral. The pitcher stays open — nothing interesting to taste.">💧 Water</button>
+  <button class="btn" data-ph="3.2" data-note="Lemon juice (pH ~3.2): strong acid. The plant detects a strong taste and starts closing.">🍋 Lemon</button>
+  <button class="btn" data-ph="4.8" data-note="Food sample (pH ~4.8): in the tasty range. The pitcher closes fully and the alarm would sound.">🍖 Food</button>
+  <button class="btn o" data-ph="7.5" data-reset data-note="Rinsed and neutral again. The pitcher resets and the lid opens.">🔄 Reset</button>
+</div>
+<p id="note">Try it: tap a liquid and watch the pitcher plant react. Drag the scene to look around.</p>
+{% elif project.world_key == "smell" %}
+<div class="ctl">
+  <button class="btn o" data-gas="0.05" data-note="Fresh air: the MQ-2 reading stays low, under the alarm limit, so the butterfly rests with its wings folded.">🌿 Fresh air</button>
+  <button class="btn o" data-gas="0.2" data-note="A faint smell: the reading rises a little but is still under the limit, so nothing happens yet.">🌸 Faint smell</button>
+  <button class="btn" data-gas="0.55" data-note="Smoke: the reading crosses the limit. The buzzer sounds and the butterfly flaps its wings.">🔥 Smoke</button>
+  <button class="btn" data-gas="0.95" data-note="Gas leak: a very strong reading. The alarm is on and the butterfly flaps fast.">⚠️ Gas leak</button>
+  <button class="btn o" data-gas="0" data-reset data-note="Air cleared. The alarm stops and the butterfly settles back down.">🪟 Clear air</button>
+</div>
+<p id="note">Try it: tap a smell and watch the butterfly react. Drag the scene to look around.</p>
+{% elif project.world_key == "sight" %}
+<div class="ctl">
+  <button class="btn o" data-motion="0.05" data-note="Still: almost no motion. The snakes stay calm.">🕊️ Still</button>
+  <button class="btn" data-motion="0.35" data-note="Small movement nearby. The snakes begin to stir.">👋 Wave</button>
+  <button class="btn" data-motion="0.85" data-note="Strong motion close to the camera. The snakes fully wake and writhe.">⚡ Close motion</button>
+  <button class="btn o" id="b-cam">📷 Use camera</button>
+  <button class="btn o" data-motion="0" data-reset data-note="Motion gone. The snakes slowly settle.">🔄 Calm</button>
+</div>
+<p id="note">Try it: allow the camera and move in front of the laptop, or use the buttons. Drag the scene to look around.</p>
+{% elif project.world_key == "touch" %}
+<div class="ctl">
+  <button class="btn" data-touch="left" data-note="Left plant touched: its leaves fold up and droop, and its flower spins clockwise (seen from above).">👈 Touch left plant</button>
+  <button class="btn" data-touch="right" data-note="Right plant touched: its leaves fold up and droop, and its flower spins anti-clockwise (seen from above).">👉 Touch right plant</button>
+  <button class="btn o" data-touch="both" data-note="Both plants touched: both fold, and the two flowers spin in opposite directions.">🤝 Touch both</button>
+</div>
+<p id="note">Try it: click or tap a plant, or use the buttons, and watch the leaves fold and the flower spin. Drag the scene to look around.</p>
+{% else %}
+<div class="ctl">
+  <button class="btn o" data-lv="0.08" data-note="Whisper: too quiet. The level stays under the white threshold line, so the lotus stays closed.">🤫 Whisper</button>
+  <button class="btn" data-lv="0.4" data-note="Talk: the level crosses the threshold, so the lotus opens. It closes 3 seconds after you stop.">🗣️ Talk</button>
+  <button class="btn" data-lv="0.9" data-note="Shout: much louder, but the lotus does the same thing: it is either open or closed.">📢 Shout</button>
+  <button class="btn o" id="b-mic">🎤 My voice</button>
+</div>
+<p id="note">Try it: tap a button and watch the lotus react. Drag the scene to look around.</p>
+{% endif %}
+</div>
+
+<aside id="pres"><div id="cnt"></div><div id="pb"><i></i></div><div id="dots"></div><div id="slide"></div>
+<div class="sn"><button class="btn o" id="sp">← Prev</button><button class="btn" id="sx">Next →</button></div></aside>
+</div>
+
+<section class="path"><h2 class="sec">Follow the signal</h2>
+{% if project.world_key == "taste" %}
+<p>Tap a step, or press play to watch a chemical signal travel from the liquid all the way to the pitcher.</p>
+{% elif project.world_key == "smell" %}
+<p>Tap a step, or press play to watch gas travel from the air all the way to the flapping butterfly.</p>
+{% elif project.world_key == "sight" %}
+<p>Tap a step, or press play to watch a visual signal travel from the camera all the way to Medusa’s snakes.</p>
+{% elif project.world_key == "touch" %}
+<p>Tap a step, or press play to watch a touch travel from the plant all the way to the spinning flower.</p>
+{% else %}
+<p>Tap a step, or press play to watch a spoken word travel all the way to the lotus.</p>
+{% endif %}
+<div id="stages"></div><div id="sdetail" class="card"></div><button class="btn" id="play">▶ Play the journey</button></section>
+
+<section class="video"><h2 class="sec">Watch the explanation</h2>
+<div class="vbox">{% if project.video_url %}{% if project.video_is_file %}<video controls playsinline preload="metadata" src="{{ project.video_url }}"></video>
+{% else %}<iframe src="{{ project.video_url }}" title="{{ project.name }} explanation video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>{% endif %}
+{% else %}<div class="vph"><span>🎬</span><b>Explanation video coming soon</b><small>The team will add a short video here.</small></div>{% endif %}</div></section>
+</div>
+
+{{ data|json_script:"project-data" }}
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="{% static 'app/js/engine/sensor.js' %}"></script>
+
+{% if project.world_key == "taste" %}
+<script src="{% static 'app/js/worlds/world02_taste.js' %}"></script>
+{% elif project.world_key == "smell" %}
+<script src="{% static 'app/js/worlds/world03_smell.js' %}"></script>
+{% elif project.world_key == "sight" %}
+<script src="{% static 'app/js/worlds/world04_sight.js' %}"></script>
+{% elif project.world_key == "touch" %}
+<script src="{% static 'app/js/worlds/world05_touch.js' %}"></script>
+{% else %}
+<script src="{% static 'app/js/worlds/world01_voice.js' %}"></script>
+{% endif %}
+
+<script src="{% static 'app/js/slides.js' %}"></script>
+<script src="{% static 'app/js/experience.js' %}"></script>
+{% endblock %}
