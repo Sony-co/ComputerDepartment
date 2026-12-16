@@ -1,3 +1,27 @@
-<nav class="nav"><a class="logo" href="{% url 'home' %}">⬡ COMPUTER <b>DEPARTMENT</b></a>
-<a class="l" href="{% url 'home' %}">Home</a><a class="l" href="{% url 'projects' %}">Projects</a><a class="l" href="{% url 'home' %}#about">About</a>
-<a class="btn sm" href="{% url 'projects' %}">Explore</a></nav>
+
+{% load static %}
+
+<nav class="nav">
+
+    <a class="nav-brand" href="{% url 'home' %}">
+        <img
+            src="{% static 'app/images/logo.png' %}"
+            alt="Department Logo"
+        >
+
+        <span class="nav-brand-text">
+            COMPUTER
+            <strong>SCIENCE DEPARTMENT</strong>
+        </span>
+    </a>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'projects' %}">Projects</a>
+        <a href="{% url 'home' %}#about">About</a>
+        <a class="nav-explore" href="{% url 'projects' %}">
+            Explore
+        </a>
+    </div>
+
+</nav>

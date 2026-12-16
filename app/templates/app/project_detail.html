@@ -60,7 +60,11 @@
 <aside id="pres"><div id="cnt"></div><div id="pb"><i></i></div><div id="dots"></div><div id="slide"></div>
 <div class="sn"><button class="btn o" id="sp">← Prev</button><button class="btn" id="sx">Next →</button></div></aside>
 </div>
-
+<section class="video"><h2 class="sec">Watch the explanation</h2>
+<div class="vbox">{% if project.video_url %}{% if project.video_is_file %}<video controls playsinline preload="metadata" src="{{ project.video_url }}"></video>
+{% else %}<iframe src="{{ project.video_url }}" title="{{ project.name }} explanation video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>{% endif %}
+{% else %}<div class="vph"><span>🎬</span><b>Explanation video coming soon</b><small>The team will add a short video here.</small></div>{% endif %}</div></section>
+</div>
 <section class="path"><h2 class="sec">Follow the signal</h2>
 {% if project.world_key == "taste" %}
 <p>Tap a step, or press play to watch a chemical signal travel from the liquid all the way to the pitcher.</p>
@@ -74,12 +78,6 @@
 <p>Tap a step, or press play to watch a spoken word travel all the way to the lotus.</p>
 {% endif %}
 <div id="stages"></div><div id="sdetail" class="card"></div><button class="btn" id="play">▶ Play the journey</button></section>
-
-<section class="video"><h2 class="sec">Watch the explanation</h2>
-<div class="vbox">{% if project.video_url %}{% if project.video_is_file %}<video controls playsinline preload="metadata" src="{{ project.video_url }}"></video>
-{% else %}<iframe src="{{ project.video_url }}" title="{{ project.name }} explanation video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>{% endif %}
-{% else %}<div class="vph"><span>🎬</span><b>Explanation video coming soon</b><small>The team will add a short video here.</small></div>{% endif %}</div></section>
-</div>
 
 {{ data|json_script:"project-data" }}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>

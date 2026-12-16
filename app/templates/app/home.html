@@ -1,39 +1,184 @@
+
 {% extends "app/base.html" %}
-{% block content %}<div class="w">
-<div class="hero"><span class="badge">SCHOOL COMPUTER FAIR • 2026</span>
-<h1>Computer Department : The 5 Human Senses</h1>
-<p>Student-built projects that explore how we see, hear, smell, taste and touch. Try the interactive demos and learn how each sense was turned into a machine.</p>
-<div class="row"><a class="btn" href="{% url 'projects' %}">Explore Exhibition →</a>
-{% if featured %}<a class="btn o" href="{% url 'project' featured.slug %}">Try the featured demo</a>{% endif %}</div>
-<div class="st"><div><b>{{ projects|length }}</b>Projects</div><div><b>5</b>Human Senses</div><div><b>6</b>Slides Each</div><div><b>100%</b>Student Built</div></div></div>
 
-<section><h2 class="sec">The Five Senses</h2><div class="senses">
-{% for p in projects %}
-  {% if p.category == "Sense of Hearing" %}
-    <a class="sense on" href="{% url 'project' p.slug %}"><span>👂</span>Hearing<small>Project {{ p.number|stringformat:"02d" }}</small></a>
-  {% elif p.category == "Sense of Taste" %}
-    <a class="sense on" href="{% url 'project' p.slug %}"><span>👅</span>Taste<small>Project {{ p.number|stringformat:"02d" }}</small></a>
-  {% elif p.category == "Sense of Smell" %}
-    <a class="sense on" href="{% url 'project' p.slug %}"><span>👃</span>Smell<small>Project {{ p.number|stringformat:"02d" }}</small></a>
-  {% endif %}
-{% endfor %}
-<div class="sense"><span>👁️</span>Sight<small>Coming soon</small></div>
-{% if "Sense of Smell" not in cats %}<div class="sense"><span>👃</span>Smell<small>Coming soon</small></div>{% endif %}
-<div class="sense"><span>✋</span>Touch<small>Coming soon</small></div>
-</div></section>
+{% block content %}
 
-{% if featured %}<section><h2 class="sec">Featured Project</h2><div class="g">{% include "app/partials/_card.html" with p=featured %}</div></section>{% endif %}
+<div class="w">
 
-<section><h2 class="sec">All Projects</h2><div class="g">
-{% for p in projects %}{% include "app/partials/_card.html" %}{% endfor %}
-<div class="card soon"><span class="cb"><span class="lg nm">More projects coming soon</span><span class="d">New student builds will appear here.</span></span></div>
-</div></section>
+    <!-- HERO -->
+    <div class="hero">
+        <span class="badge">SCHOOL COMPUTER FAIR • 2026</span>
 
-<section id="about"><h2 class="sec">About the Exhibition</h2>
-<div class="g steps">
-<div class="card"><span class="cb"><span class="lg nm">Scan QR</span><span class="d">Open this page on your phone.</span></span></div>
-<div class="card"><span class="cb"><span class="lg nm">Pick Project</span><span class="d">Choose a project card.</span></span></div>
-<div class="card"><span class="cb"><span class="lg nm">Try the demo</span><span class="d">Watch the 3D world react.</span></span></div>
-<div class="card"><span class="cb"><span class="lg nm">Read Slides</span><span class="d">Learn how it was built.</span></span></div>
-</div></section></div>
+        <h1>Computer Science Department</h1>
+
+        <p>
+            Explore five student-built projects inspired by the
+            five human senses. Discover how technology, sensors
+            and programming allow machines to interact with
+            the world around us.
+        </p>
+
+        <div class="row">
+            <a class="btn" href="{% url 'projects' %}">
+                Explore Exhibition →
+            </a>
+
+            {% if featured %}
+            <a class="btn o" href="{% url 'project' featured.slug %}">
+                Try Featured Project
+            </a>
+            {% endif %}
+        </div>
+
+        <div class="st">
+            <div><b>{{ projects|length }}</b>Projects</div>
+            <div><b>5</b>Human Senses</div>
+            <div><b>6</b>Slides Each</div>
+            <div><b>100%</b>Student Built</div>
+        </div>
+    </div>
+
+
+    <!-- FIVE SENSES -->
+    <section>
+        <h2 class="sec">The Five Senses</h2>
+
+        <div class="senses">
+
+            {% for p in projects %}
+            <a class="sense on" href="{% url 'project' p.slug %}">
+
+                <span>{{ p.icon }}</span>
+
+                {% if p.category == "Sense of Hearing" %}
+                    Hearing
+                {% elif p.category == "Sense of Taste" %}
+                    Taste
+                {% elif p.category == "Sense of Smell" %}
+                    Smell
+                {% elif p.category == "Sense of Sight" %}
+                    Sight
+                {% elif p.category == "Sense of Touch" %}
+                    Touch
+                {% else %}
+                    {{ p.category }}
+                {% endif %}
+
+                <small>Project {{ p.number|stringformat:"02d" }}</small>
+
+            </a>
+            {% empty %}
+                <p>Projects will appear here soon.</p>
+            {% endfor %}
+
+        </div>
+    </section>
+
+
+    <!-- FEATURED PROJECT -->
+    {% if featured %}
+    <section>
+        <h2 class="sec">Featured Project</h2>
+
+        <div class="g">
+            {% include "app/partials/_card.html" with p=featured %}
+        </div>
+    </section>
+    {% endif %}
+
+
+    <!-- ALL PROJECTS -->
+    <section>
+        <h2 class="sec">Explore All Projects</h2>
+
+        <div class="g">
+
+            {% for p in projects %}
+                {% include "app/partials/_card.html" %}
+            {% empty %}
+                <p>No projects have been added yet.</p>
+            {% endfor %}
+
+        </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about">
+
+        <h2 class="sec">About the Exhibition</h2>
+
+        <p class="about-intro">
+            This exhibition brings together five interactive
+            projects, each inspired by one of the human senses.
+
+            From sound-reactive plants to motion-detecting snakes,
+            each project demonstrates how hardware, programming
+            and creative engineering can recreate aspects of
+            human perception.
+        </p>
+
+
+        <!-- PROJECT SUMMARIES -->
+        <h3 class="about-how">Our Projects</h3>
+
+        <div class="project-summaries">
+
+            {% for p in projects %}
+
+            <article class="project-summary">
+
+                <span class="summary-icon">{{ p.icon }}</span>
+
+                <div>
+                    <h3>{{ p.name }}</h3>
+                    <p>{{ p.description }}</p>
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- INSTRUCTIONS -->
+        <h3 class="about-how">How to Explore</h3>
+
+        <div class="g steps">
+
+            <div class="card">
+                <span class="cb">
+                    <span class="lg nm">01. Scan QR</span>
+                    <span class="d">Open the exhibition website on your device.</span>
+                </span>
+            </div>
+
+            <div class="card">
+                <span class="cb">
+                    <span class="lg nm">02. Pick a Project</span>
+                    <span class="d">Choose any of the five interactive projects.</span>
+                </span>
+            </div>
+
+            <div class="card">
+                <span class="cb">
+                    <span class="lg nm">03. Try the Demo</span>
+                    <span class="d">Explore the interactive 3D environment.</span>
+                </span>
+            </div>
+
+            <div class="card">
+                <span class="cb">
+                    <span class="lg nm">04. Learn</span>
+                    <span class="d">Watch the explanation and explore the slides.</span>
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
 {% endblock %}

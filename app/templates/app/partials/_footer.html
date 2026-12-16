@@ -1,1 +1,27 @@
-<footer><div class="lg">⬡ COMPUTER DEPARTMENT</div>The 5 Human Senses • Computer Fair 2026 • Built by Students</footer>
+
+{% load static %}
+
+<footer class="site-footer">
+
+    <div class="footer-brand">
+
+        <img
+            src="{% static 'app/images/logo.png' %}"
+            alt="Computer Science Department Logo"
+            class="footer-logo"
+        >
+
+        <div class="footer-brand-info">
+            <h3>COMPUTER SCIENCE DEPARTMENT</h3>
+            <p>The Five Human Senses <span>•</span> Computer Fair 2026</p>
+        </div>
+
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <p class="footer-credit">
+        Designed and developed by students.
+    </p>
+
+</footer>
