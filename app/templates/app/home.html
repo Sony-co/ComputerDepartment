@@ -488,6 +488,73 @@
         transform: none;
     }
 }
+/* HERO TAGLINE */
+
+.hero-tagline {
+    position: absolute;
+    right: 35px;
+    top: 125px;
+    bottom: auto;
+    width: 270px;
+    padding: 22px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 18px;
+    background: rgba(8,18,35,.72);
+    backdrop-filter: blur(14px);
+    z-index: 3;
+    transition: transform .3s ease, border-color .3s ease;
+}
+
+.hero-tagline:hover {
+    transform: translateY(-5px);
+    border-color: var(--cy);
+}
+
+.tagline-icon {
+    font-size: 27px;
+}
+
+.tagline-label {
+    display: block;
+    margin-top: 12px;
+    color: var(--cy);
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.hero-tagline h3 {
+    color: white;
+    font: 700 1.5rem var(--hd);
+    line-height: 1.3;
+    margin: 10px 0;
+}
+
+.hero-tagline h3 span {
+    color: var(--cy);
+}
+
+.hero-tagline p {
+    color: #cbd5e1;
+    font-size: .8rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+@media(max-width: 850px) {
+    .hero-tagline {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        max-width: 400px;
+        margin: 30px 0 0;
+    }
+
+    .home-hero {
+        display: block;
+    }
+}
 </style>
 
 
@@ -556,7 +623,17 @@
             </div>
 
         </div>
-
+        <div class="hero-tagline">
+    <span class="tagline-icon">🤟</span>
+    <div>
+        <span class="tagline-label">ACCESSIBILITY FOR EVERYONE</span>
+        <h3>Every Voice.<br>Every Sign.<br><span>Everyone Included.</span></h3>
+        <p>
+            Making technology and ideas easier to understand
+            through sign language, visuals and accessible explanations.
+        </p>
+    </div>
+</div>
     </section>
 
 

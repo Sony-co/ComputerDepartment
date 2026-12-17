@@ -25,3 +25,14 @@ class Project(models.Model):
     @property
     def video_is_file(self):
         return self.video_url.lower().split("?")[0].endswith((".mp4", ".webm", ".ogg"))
+
+class Feedback(models.Model):
+    rating = models.PositiveSmallIntegerField()
+    comment = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.rating}/5 stars - {self.created_at:%d %b %Y}"

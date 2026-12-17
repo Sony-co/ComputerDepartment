@@ -16,12 +16,14 @@
     </a>
 
     <div class="nav-links">
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'projects' %}">Projects</a>
-        <a href="{% url 'home' %}#about">About</a>
-        <a class="nav-explore" href="{% url 'projects' %}">
-            Explore
-        </a>
-    </div>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'projects' %}">Projects</a>
+    <a href="{% url 'home' %}#about">About</a>
+    <a href="{% url 'feedback' %}">Feedback</a>
+
+    <a class="nav-explore" href="{% url 'projects' %}">
+        Explore
+    </a>
+</div>
 
 </nav>
