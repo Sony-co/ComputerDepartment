@@ -91,7 +91,417 @@ document.addEventListener("DOMContentLoaded", function () {
         {
             keywords: ["otto", "otto robot", "robot"],
             answer: "Otto is a small educational robot. A typical Otto uses servo motors to walk and dance, and an ultrasonic sensor to detect obstacles."
+        },
+                {
+            keywords: [
+                "where is sboa public school located",
+                "where is the school located",
+                "how do i reach sboa public school",
+                "what city is the school in"
+            ],
+            answer: "SBOA Public School is in Guwahati. For the exact address and directions, please check the official school website or contact the school office."
+        },
+        {
+            keywords: [
+                "how can i contact the school",
+                "school contact details",
+                "how do i call the school",
+                "what is the school's phone number"
+            ],
+            answer: "For the school's current phone number and contact details, please visit sboaschool.edu.in or contact the school office."
+        },
+        {
+            keywords: [
+                "what is the official website of the school",
+                "give me the school website",
+                "where can i find the school online"
+            ],
+            answer: "The official school website is sboaschool.edu.in."
+        },
+        {
+            keywords: [
+                "what information is available on the school website",
+                "what can i find on your website",
+                "where are school notices published"
+            ],
+            answer: "Please visit sboaschool.edu.in for the school's published information and announcements. If you cannot find something, the school office can guide you."
+        },
+        {
+            keywords: [
+                "how do i apply for admission",
+                "how can my child get admission",
+                "what is the admission process",
+                "how do i enroll"
+            ],
+            answer: "For the current admission process, eligibility and application dates, please check sboaschool.edu.in or contact the school office."
+        },
+        {
+            keywords: [
+                "which classes are offered at the school",
+                "what grades do you have",
+                "which grades can study here",
+                "what classes are available"
+            ],
+            answer: "Please check the school's official website or contact the school office for the current list of classes offered."
+        },
+        {
+            keywords: [
+                "which education board is the school affiliated with",
+                "what board is the school",
+                "which curriculum do you follow"
+            ],
+            answer: "For the school's current affiliation and curriculum details, please refer to its official website or ask the school office."
+        },
+        {
+            keywords: [
+                "what languages are taught at the school",
+                "which languages can students learn",
+                "what languages are offered"
+            ],
+            answer: "The current language options can vary by class. Please check the school's published curriculum or ask the school office for accurate details."
+        },
+        {
+            keywords: [
+                "what subjects do students study",
+                "which subjects are taught",
+                "what do students learn here"
+            ],
+            answer: "Subjects depend on the class and curriculum. Please refer to the school's academic information or contact the school office for the exact subject list."
+        },
+        {
+            keywords: [
+                "what are the school timings",
+                "when does school start",
+                "when does school finish",
+                "what time do students arrive"
+            ],
+            answer: "For the latest school timings, please check the official school website or contact the school office. Timings may differ for different classes or activities."
+        },
+        {
+            keywords: [
+                "is the school open on weekends",
+                "are classes held on saturday",
+                "is school open on sunday"
+            ],
+            answer: "Weekend schedules can change depending on the academic calendar and events. Please confirm with the school office."
+        },
+        {
+            keywords: [
+                "when does the academic session begin",
+                "when does the new session start",
+                "what is the academic session start date"
+            ],
+            answer: "Please check the latest academic calendar on the school website or contact the school office for the current session dates."
+        },
+        {
+            keywords: [
+                "where can i find the school calendar",
+                "show me the school calendar",
+                "where are holidays listed"
+            ],
+            answer: "Please check sboaschool.edu.in or contact the school office for the latest academic calendar and holiday information."
+        },
+        {
+            keywords: [
+                "does the school organise sports activities",
+                "what sports are available",
+                "do students play sports",
+                "which games can students participate in"
+            ],
+            answer: "For details about the sports offered and the current activity schedule, please contact the school or check its official announcements."
+        },
+        {
+            keywords: [
+                "does the school have extracurricular activities",
+                "what activities happen beyond classes",
+                "are there clubs in school"
+            ],
+            answer: "Please contact the school office or refer to official school announcements for the current clubs and extracurricular activities."
+        },
+        {
+            keywords: [
+                "does the school organise cultural programmes",
+                "are cultural events organised",
+                "do students perform on stage"
+            ],
+            answer: "Please check the school's official announcements for information about cultural programmes, celebrations and performances."
+        },
+        {
+            keywords: [
+                "how can parents receive school announcements",
+                "where are school announcements shared",
+                "how do parents get updates"
+            ],
+            answer: "Please use the official communication channels shared by the school. The school office can confirm the currently active channels."
+        },
+        {
+            keywords: [
+                "where can i find information about school fees",
+                "what are the school fees",
+                "how can i pay the fees",
+                "where is the fee structure"
+            ],
+            answer: "For the latest fee structure and payment instructions, please contact the school office. Please rely on official school information for fee details."
+        },
+        {
+            keywords: [
+                "does the school provide transportation",
+                "is school bus facility available",
+                "are buses provided",
+                "what are the bus routes"
+            ],
+            answer: "For route availability, timings and transport fees, please contact the school office. These details should be confirmed directly with the school."
+        },
+        {
+            keywords: [
+                "does the school have a library",
+                "can students use a library",
+                "tell me about the library"
+            ],
+            answer: "For details about the school's library facilities and access rules, please check with the school office or a staff member."
+        },
+        {
+            keywords: [
+                "what laboratory facilities are available",
+                "which labs does the school have",
+                "are science labs available"
+            ],
+            answer: "Please ask a school staff member for the current list of laboratories and facilities available to students."
+        },
+        {
+            keywords: [
+                "does the school have computer facilities",
+                "is there a computer lab",
+                "can students use computers"
+            ],
+            answer: "For details about the school's computer labs, devices and student access, please ask the Computer Science Department or school office."
+        },
+        {
+            keywords: [
+                "where can visitors ask for help on campus",
+                "who can guide visitors",
+                "where is the help desk",
+                "i need assistance"
+            ],
+            answer: "Please approach a teacher, staff member or the designated help desk for assistance while on campus."
+        },
+        {
+            keywords: [
+                "where are the washrooms for visitors",
+                "where is the restroom",
+                "where can i find a washroom"
+            ],
+            answer: "Please ask a school staff member or event volunteer to guide you to the nearest visitor washroom."
+        },
+        {
+            keywords: [
+                "is drinking water available for visitors",
+                "where can i get drinking water",
+                "is there a water station"
+            ],
+            answer: "Please ask an event volunteer or school staff member where drinking water is available for visitors."
+        },
+        {
+            keywords: [
+                "where can visitors park",
+                "is parking available",
+                "where should i park my vehicle"
+            ],
+            answer: "Please follow the parking instructions given by the school or event volunteers. Do not park in restricted areas or block entrances."
+        },
+        {
+            keywords: [
+                "is visitor registration required",
+                "do visitors need to register",
+                "how do i register for entry"
+            ],
+            answer: "Please follow the entry and registration instructions displayed at the venue or provided by school staff."
+        },
+        {
+            keywords: [
+                "can parents and family members visit the exhibition",
+                "can parents attend firgun",
+                "is the exhibition open to families"
+            ],
+            answer: "Please follow the visitor entry guidelines announced by the school for FIRGUN 2.0. School staff can confirm who may attend."
+        },
+        {
+            keywords: [
+                "is photography allowed at the exhibition",
+                "can i take photos",
+                "is photography permitted"
+            ],
+            answer: "Please follow the school's photography and privacy rules. Ask an event volunteer before taking photographs, especially of students."
+        },
+        {
+            keywords: [
+                "is food available at the exhibition",
+                "will refreshments be available",
+                "can visitors buy food"
+            ],
+            answer: "Please ask an event volunteer or check the venue notices for information about food and refreshments."
+        },
+        {
+            keywords: [
+                "how long should i plan to visit the exhibition",
+                "how much time do i need",
+                "how long is firgun open"
+            ],
+            answer: "FIRGUN 2.0 is scheduled from 9 AM to 4 PM. You can plan your visit within those published exhibition hours."
+        },
+        {
+            keywords: [
+                "what does firgun mean",
+                "what is the meaning of firgun",
+                "why is it called firgun"
+            ],
+            answer: "FIRGUN 2.0 is the name of our interdisciplinary school exhibition. For the organisers' explanation of the name, please ask the event team."
+        },
+        {
+            keywords: [
+                "why is the exhibition called firgun 2.0",
+                "why firgun 2.0",
+                "why is it named firgun"
+            ],
+            answer: "FIRGUN 2.0 is the title of this edition of our school exhibition. For the story behind the name and edition, please ask the organisers."
+        },
+        {
+            keywords: [
+                "what is the main idea behind the exhibition theme",
+                "explain the exhibition theme",
+                "what does the theme mean"
+            ],
+            answer: "The theme, The Architecture of Human Possibilities, invites visitors to explore how ideas, creativity and learning can shape what people are able to do."
+        },
+        {
+            keywords: [
+                "what is the computer science department showcasing",
+                "what are the cs projects about",
+                "what is being shown by computer science"
+            ],
+            answer: "The Computer Science Department presents projects inspired by the five human senses: hearing, taste, smell, sight and touch."
+        },
+        {
+            keywords: [
+                "how many projects are in the computer science display",
+                "how many cs projects are there",
+                "how many models are displayed"
+            ],
+            answer: "The Computer Science display features five projects, each representing one of the five human senses."
+        },
+        {
+            keywords: [
+                "what are the five computer science project names",
+                "name all five projects",
+                "what are the project titles"
+            ],
+            answer: "The five projects are The Listening Lotus, The Hungry Pitcher, The Smelling Butterfly, Medusa's Gaze and Touch Me Not."
+        },
+        {
+            keywords: [
+                "which project represents hearing",
+                "which is the hearing project",
+                "tell me about the listening lotus"
+            ],
+            answer: "The Listening Lotus represents hearing. It uses a sound sensor to detect sound and a servo motor to move the lotus model."
+        },
+        {
+            keywords: [
+                "how does the listening lotus work",
+                "how does the lotus detect sound",
+                "what happens when the lotus hears sound"
+            ],
+            answer: "The Listening Lotus uses a sound sensor connected to an Arduino. When sound crosses a set threshold, a servo motor opens the lotus; after a period of quiet, it closes."
+        },
+        {
+            keywords: [
+                "which project represents taste",
+                "which project is about taste",
+                "tell me about the hungry pitcher"
+            ],
+            answer: "The Hungry Pitcher represents taste. It uses a pH sensor to demonstrate how acidity and alkalinity can be measured."
+        },
+        {
+            keywords: [
+                "does the hungry pitcher actually taste food",
+                "can the pitcher taste things",
+                "does it identify sweet or sour food"
+            ],
+            answer: "No. The Hungry Pitcher does not identify flavours. Its pH sensor measures acidity or alkalinity as a science-based representation of the taste sense."
+        },
+        {
+            keywords: [
+                "which project represents smell",
+                "which project is about smell",
+                "tell me about the smelling butterfly"
+            ],
+            answer: "The Smelling Butterfly represents smell. It uses an MQ-2 gas sensor to detect certain gases or smoke and trigger a response."
+        },
+        {
+            keywords: [
+                "can the smelling butterfly detect every dangerous gas",
+                "does it detect all gases",
+                "can it detect any poisonous gas"
+            ],
+            answer: "No. The MQ-2 sensor responds to certain gases and smoke; it cannot identify every hazardous substance and is not a substitute for a certified safety detector."
+        },
+        {
+            keywords: [
+                "which project represents sight",
+                "which project is about vision",
+                "tell me about medusas gaze"
+            ],
+            answer: "Medusa's Gaze represents sight. It uses a camera and image-processing logic to detect movement in the camera view."
+        },
+        {
+            keywords: [
+                "does medusas gaze recognise people or objects",
+                "does it recognise faces",
+                "can it identify objects"
+            ],
+            answer: "No. The current demonstration focuses on detecting movement between camera frames. It is not an AI system for identifying people or objects."
+        },
+        {
+            keywords: [
+                "which project represents touch",
+                "which project is about touch",
+                "tell me about touch me not"
+            ],
+            answer: "Touch Me Not represents touch. It is inspired by the Mimosa pudica plant, whose leaves fold in response to touch."
+        },
+        {
+            keywords: [
+                "why is touch me not inspired by a plant",
+                "what is mimosa pudica",
+                "why did you choose this plant"
+            ],
+            answer: "Mimosa pudica is known for folding its leaves when touched. The project uses this natural response as inspiration for an interactive digital model."
+        },
+        {
+            keywords: [
+                "are the computer science projects interactive",
+                "can visitors try the projects",
+                "can i interact with the models"
+            ],
+            answer: "The displays include interactive demonstrations. Please ask the project team at each exhibit how you can try its model safely."
+        },
+        {
+            keywords: [
+                "who can explain the computer science projects",
+                "who made these projects",
+                "can a student explain the models"
+            ],
+            answer: "The student team members presenting each project can explain how it works. You can ask the volunteers at the Computer Science display for help."
+        },
+        {
+            keywords: [
+                "what should i do if i have more questions",
+                "who should i ask for more information",
+                "where can i get more details"
+            ],
+            answer: "You can ask a student presenter, teacher or event volunteer. For official school information, please contact the school office or visit sboaschool.edu.in."
         }
+
     ];
 
     // =========================================
